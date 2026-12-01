@@ -28,7 +28,7 @@ Add a dependency with `uv add <package>`, a development tool with `uv add --dev 
 ## What is set up
 
 - **Python 3.15** from `.python-version`; `requires-python = ">=3.15"`.
-- **Supply chain**: `exclude-newer = "7 days"` keeps uv from resolving any release younger than a week; Dependabot updates uv, GitHub Actions and the Docker base weekly with the same 7-day cooldown.
+- **Supply chain**: `exclude-newer = "7 days"` keeps uv from resolving any release younger than a week.
 - **Docker**: built with uv in one stage, copied as a virtual environment into `python:3.15-slim`, runs as an unprivileged user.
 - **CI** on every pull request and push to `main`: lint, type check, tests, Docker build and run; zizmor audits the workflows. Workflows have no permissions by default and actions are pinned by commit SHA.
 
